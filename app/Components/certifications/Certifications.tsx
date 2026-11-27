@@ -9,8 +9,8 @@ export default function Certifications() {
   const still = useReducedMotion();
 
   return (
-    <section id="certifications" aria-labelledby="certifications-heading" className="relative mx-auto max-w-[1180px] px-[clamp(18px,4vw,40px)] py-28">
-      <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-16 lg:grid-cols-[440px_minmax(0,1fr)]">
+    <section id="certifications" aria-labelledby="certifications-heading" className="relative mx-auto max-w-[1180px] px-[clamp(18px,4vw,40px)] py-16 sm:py-28">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-10 sm:gap-16 lg:grid-cols-[440px_minmax(0,1fr)]">
         <Reveal className="order-2 lg:order-1">
           {/* Receipt: one row per credential, each ticks in and links to its proof. */}
           <div className="relative -rotate-1 border-[2.5px] border-b-0 border-ink bg-card px-7 pb-8 pt-7 font-mono text-[13px] text-ink shadow-[5px_6px_0_var(--ink)]">
@@ -73,7 +73,7 @@ export default function Certifications() {
         </Reveal>
 
         <Reveal delay={0.1} className="order-1 lg:order-2">
-          <p className="font-mono text-xs tracking-[0.2em] text-[var(--mute)]">04 / CERTIFICATIONS</p>
+          <p className="font-mono text-xs tracking-[0.2em] text-[var(--mute)]">05 / CERTIFICATIONS</p>
           <h2 id="certifications-heading" className="mt-3 font-display text-[clamp(2.8rem,6vw,5.2rem)] uppercase leading-[0.95] text-ink">
             Credentials I&rsquo;ve <Marked>earned</Marked>
           </h2>

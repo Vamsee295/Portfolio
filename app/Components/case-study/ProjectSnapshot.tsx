@@ -1,37 +1,32 @@
 "use client";
 
-import { motion } from "framer-motion";
 import type { CaseStudy } from "../../data/caseStudies";
+import { Reveal } from "../common/motion";
 
 export default function ProjectSnapshot({ study }: { study: CaseStudy }) {
-  const metaItems = [
-    { label: "ROLE", value: study.role },
-    { label: "TYPE", value: study.projectType },
-    { label: "STACK", value: study.primaryStack.join(" / ") },
-    { label: "ARCHITECTURE", value: study.architectureSummary },
-    { label: "STATUS", value: study.status },
+  const items = [
+    { label: "Role", value: study.role },
+    { label: "Type", value: study.projectType },
+    { label: "Stack", value: study.primaryStack.join(" · ") },
+    { label: "Architecture", value: study.architectureSummary },
+    { label: "Status", value: study.status.toLowerCase() },
   ];
 
   return (
-    <section className="px-6 max-w-7xl mx-auto mb-20">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.6 }}
-        className="grid grid-cols-2 md:grid-cols-5 gap-8 py-8 border-y border-[#DDD2C1]"
-      >
-        {metaItems.map((item, i) => (
-          <div key={item.label} className="flex flex-col gap-2">
-            <span className="text-[10px] font-mono font-bold tracking-[0.15em] text-[#8C8178] uppercase">
-              {item.label}
-            </span>
-            <span className="text-sm font-medium text-[#191614]">
-              {item.value}
-            </span>
-          </div>
-        ))}
-      </motion.div>
+    <section className="mx-auto max-w-[1180px] px-[clamp(18px,4vw,40px)]">
+      <Reveal>
+        <dl className="stk grid grid-cols-2 overflow-hidden md:grid-cols-5">
+          {items.map((it, i) => (
+            <div
+              key={it.label}
+              className={`border-dashed border-[var(--line)] p-5 sm:p-6 ${i % 2 ? "border-l-2" : ""} ${i >= 2 ? "border-t-2 md:border-t-0" : ""} ${i >= 1 ? "md:border-l-2" : ""} ${i === 4 ? "col-span-2 md:col-span-1" : ""}`}
+            >
+              <dt className="font-cond text-xs font-bold uppercase tracking-[0.14em] text-[var(--mute)]">{it.label}</dt>
+              <dd className="mt-1.5 font-cond text-lg font-bold capitalize leading-snug text-ink">{it.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </Reveal>
     </section>
   );
 }

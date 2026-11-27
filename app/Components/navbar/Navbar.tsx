@@ -74,7 +74,7 @@ export default function Navbar() {
           <a
             href="#"
             onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}
-            className="group flex items-center gap-2.5 rounded text-ink"
+            className="group flex items-center gap-2.5 rounded py-2 text-ink"
             aria-label="Vamsee Vemulapalli — home"
           >
             <span className="font-display text-2xl uppercase leading-none">Vamsee</span>

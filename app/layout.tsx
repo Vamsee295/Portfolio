@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Anton, Barlow_Condensed, Caveat, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ViewModeProvider } from "./context/ViewModeContext";
+import CustomCursor from "./Components/common/CustomCursor";
+import NavigationProgress from "./Components/common/NavigationProgress";
+import OnekoCat from "./Components/common/OnekoCat";
 
 const anton = Anton({ variable: "--font-anton", weight: "400", subsets: ["latin"], display: "swap" });
 const barlow = Barlow_Condensed({ variable: "--font-barlow", weight: ["500", "700"], subsets: ["latin"], display: "swap" });
@@ -50,6 +53,9 @@ export default function RootLayout({
       <body className="min-h-full bg-paper text-ink antialiased">
         <ViewModeProvider>
           {children}
+          <NavigationProgress />
+          <CustomCursor />
+          <OnekoCat />
         </ViewModeProvider>
       </body>
     </html>

@@ -30,7 +30,7 @@ export default function MultiAgentRoutingVisual() {
                 User Query
               </span>
               <p className="text-sm font-medium text-[#3A332E] leading-relaxed">
-                "I paid for my premium subscription yesterday, but the application keeps crashing when I try to open a new project."
+                &ldquo;I paid for my premium subscription yesterday, but the application keeps crashing when I try to open a new project.&rdquo;
               </p>
             </div>
           </div>

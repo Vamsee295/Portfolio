@@ -14,10 +14,10 @@ const LinkedinIcon = () => (
 
 export default function FinalCTA() {
   return (
-    <section id="contact" aria-labelledby="cta-heading" className="relative overflow-hidden py-32">
+    <section id="contact" aria-labelledby="cta-heading" className="relative overflow-hidden py-20 sm:py-32">
       <div className="pointer-events-none absolute inset-0 [background:radial-gradient(rgba(25,22,20,0.13)_1.2px,transparent_1.6px)_0_0/12px_12px]" />
       <Reveal className="relative mx-auto max-w-[1000px] px-[clamp(18px,4vw,40px)] text-center">
-        <p className="font-mono text-xs tracking-[0.2em] text-[var(--mute)]">06 / LET&rsquo;S CONNECT</p>
+        <p className="font-mono text-xs tracking-[0.2em] text-[var(--mute)]">07 / LET&rsquo;S CONNECT</p>
         <p className="mt-6 -rotate-2 font-hand text-[clamp(1.5rem,2.6vw,2rem)] text-[var(--teal)]">got an idea, an internship, or a bug that won&rsquo;t die?</p>
         <h2 id="cta-heading" className="mt-2 font-display text-[clamp(3.2rem,9vw,7.6rem)] uppercase leading-[0.92] text-ink">
           Let&rsquo;s build something <Marked>meaningful.</Marked>

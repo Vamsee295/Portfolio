@@ -37,7 +37,7 @@ export default function About() {
   const still = useReducedMotion();
 
   return (
-    <section id="about" aria-labelledby="about-heading" className="relative mx-auto max-w-[1180px] px-[clamp(18px,4vw,40px)] py-28">
+    <section id="about" aria-labelledby="about-heading" className="relative mx-auto max-w-[1180px] px-[clamp(18px,4vw,40px)] py-16 sm:py-28">
       <Reveal>
         <p className="font-mono text-xs tracking-[0.2em] text-[var(--mute)]">02 / ABOUT VAMSEE</p>
         <h2 id="about-heading" className="mt-4 max-w-5xl font-display text-[clamp(2.6rem,6vw,5.4rem)] uppercase leading-[0.98] text-ink">
@@ -50,18 +50,18 @@ export default function About() {
         </h2>
       </Reveal>
 
-      <div className="mt-20 grid grid-cols-[minmax(0,1fr)] items-start gap-16 lg:grid-cols-[minmax(0,1fr)_380px]">
+      <div className="mt-12 sm:mt-20 grid grid-cols-[minmax(0,1fr)] items-start gap-10 sm:gap-16 lg:grid-cols-[minmax(0,1fr)_380px]">
         <div>
           <Reveal className="space-y-5 text-[17px] leading-relaxed text-[var(--body)]">
             <p>{profile.about_description}</p>
-            <p>{profile.about_secondary}</p>
+            <p className="hidden sm:block">{profile.about_secondary}</p>
           </Reveal>
 
-          <Reveal className="mt-14" delay={0.1}>
+          <Reveal className="mt-10 sm:mt-14" delay={0.1}>
             <p className="font-cond text-sm font-bold uppercase tracking-[0.14em] text-[var(--mute)]">How I approach building</p>
             <ol className="mt-5">
               {PHILOSOPHY.map((step, i) => (
-                <li key={step.label} className="relative grid grid-cols-[64px_1fr] items-baseline gap-4 py-5">
+                <li key={step.label} className="relative grid grid-cols-[56px_1fr] items-baseline gap-3 py-4 sm:grid-cols-[64px_1fr] sm:gap-4 sm:py-5">
                   <motion.span
                     aria-hidden
                     className="absolute inset-x-0 top-0 h-0 origin-left border-t-2 border-dashed border-[var(--line)]"

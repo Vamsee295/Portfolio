@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import type { Project } from "../../data/projects";
-import { MultiAgentPreview, EduRiskPreview, StudyHubPreview } from "./ProjectPreviews";
+import { MultiAgentPreview, StudyHubPreview } from "./ProjectPreviews";
 import { useViewMode } from "../../context/ViewModeContext";
 import { CountUp, ease } from "../common/motion";
 
@@ -13,14 +13,12 @@ type PreviewType = NonNullable<Project["previewType"]>;
 const previewMap: Record<PreviewType, React.ReactNode> = {
   studyhub: <StudyHubPreview />,
   multiagent: <MultiAgentPreview />,
-  edurisk: <EduRiskPreview />,
 };
 
 // One headline number per featured project, taken from what each preview shows.
 const statMap: Record<PreviewType, { value: number; suffix: string; label: string; color: string }> = {
   studyhub: { value: 3, suffix: "", label: "career tracks", color: "var(--teal)" },
   multiagent: { value: 3, suffix: "", label: "agents in parallel", color: "var(--gold)" },
-  edurisk: { value: 82, suffix: "%", label: "risk, explained", color: "var(--accent)" },
 };
 
 interface ProjectCardProps {
@@ -31,7 +29,7 @@ interface ProjectCardProps {
 export default function ProjectCard({ project, index }: ProjectCardProps) {
   const mobile = useViewMode().effectiveMode === "mobile";
   const still = useReducedMotion();
-  const caseStudySlug = project.id === "student-dropout-risk" ? "edurisk" : project.id;
+  const caseStudySlug = project.id;
   const stat = project.previewType ? statMap[project.previewType] : null;
   const tilt = index % 2 ? -1.5 : 1.5;
 
@@ -44,7 +42,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
       className="stk group relative overflow-hidden transition-[transform,box-shadow] duration-200 hover:-translate-x-[3px] hover:-translate-y-[3px] hover:shadow-[8px_9px_0_var(--ink)]"
     >
       <div className={`grid grid-cols-[minmax(0,1fr)] ${mobile ? "" : "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]"}`}>
-        <div className="flex flex-col justify-between p-7 sm:p-10">
+        <div className="flex flex-col justify-between p-6 sm:p-10">
           <div>
             <div className="flex items-start justify-between gap-4">
               <span className="font-display text-6xl leading-none text-accent">{project.number}</span>
@@ -53,13 +51,18 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
               </span>
             </div>
             <h3 className="mt-6 font-display text-[clamp(2rem,3.6vw,3rem)] uppercase leading-[0.95] text-ink">{project.title}</h3>
-            <p className="mt-4 leading-relaxed text-[var(--body)]">{project.description}</p>
+            <p className="mt-4 line-clamp-4 leading-relaxed text-[var(--body)] sm:line-clamp-none">{project.description}</p>
             <ul className="mt-6 flex flex-wrap gap-2">
-              {project.technologies.map((tech) => (
-                <li key={tech} className="rounded-lg border-2 border-ink bg-paper px-2.5 py-1 font-mono text-xs text-ink">
+              {project.technologies.map((tech, ti) => (
+                <li key={tech} className={`${ti >= 4 ? "hidden sm:block " : ""}rounded-lg border-2 border-ink bg-paper px-2.5 py-1 font-mono text-xs text-ink`}>
                   {tech}
                 </li>
               ))}
+              {project.technologies.length > 4 && (
+                <li className="rounded-lg border-2 border-dashed border-ink px-2.5 py-1 font-mono text-xs text-[var(--mute)] sm:hidden">
+                  +{project.technologies.length - 4}
+                </li>
+              )}
             </ul>
           </div>
 
@@ -78,7 +81,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
                 href={project.demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-cond text-base font-bold uppercase tracking-[0.1em] text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
+                className="inline-flex items-center gap-1 py-1.5 font-cond text-base font-bold uppercase tracking-[0.1em] text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
                 aria-label={`Open ${project.title} live`}
               >
                 Live project <ArrowUpRight size={16} aria-hidden />
@@ -87,7 +90,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
           </div>
         </div>
 
-        <div className={`relative flex items-center justify-center overflow-hidden border-t-[2.5px] border-ink bg-paper2 p-8 sm:p-12 ${mobile ? "" : "lg:border-l-[2.5px] lg:border-t-0"}`}>
+        <div className={`relative flex items-center justify-center overflow-hidden border-t-[2.5px] border-ink bg-paper2 p-6 sm:p-12 ${mobile ? "" : "lg:border-l-[2.5px] lg:border-t-0"}`}>
           <div className="pointer-events-none absolute inset-0 [background:radial-gradient(rgba(25,22,20,0.12)_1.1px,transparent_1.5px)_0_0/13px_13px]" />
           <motion.div
             className="relative w-full max-w-[440px]"

@@ -21,7 +21,7 @@ export interface Project {
   githubUrl?: string;
   demoUrl?: string;
   featured: boolean;
-  previewType?: "studyhub" | "multiagent" | "edurisk";
+  previewType?: "studyhub" | "multiagent";
   labCategory?: LabCategory;
   tier?: 1 | 2 | 3 | 4;
   status?: "IN DEVELOPMENT";
@@ -52,18 +52,6 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/Vamsee295/Multi-Agent-AI",
     featured: true,
     previewType: "multiagent",
-  },
-  {
-    id: "student-dropout-risk",
-    number: "03",
-    title: "EduRisk — Student Dropout Risk Platform",
-    category: "Machine Learning / XAI / Education Analytics",
-    description:
-      "An AI-powered educational analytics platform that predicts student dropout risk and provides explainable insights and intervention workflows.",
-    technologies: ["Python", "FastAPI", "Next.js", "Machine Learning", "SHAP"],
-    githubUrl: "https://github.com/Vamsee295/Student-dropout-risk-dashboard",
-    featured: true,
-    previewType: "edurisk",
   },
 
   // ─── LABS — TIER 1 ────────────────────────────────────────────────────────

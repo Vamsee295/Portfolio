@@ -2,10 +2,9 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { EduRiskPreview, MultiAgentPreview, StudyHubPreview } from "../projects/ProjectPreviews";
+import { MultiAgentPreview, StudyHubPreview } from "../projects/ProjectPreviews";
 
 const CARDS = [
-  { name: "EduRisk", tag: "ML · XAI", node: <EduRiskPreview /> },
   { name: "Multi-Agent AI", tag: "Agents · RAG", node: <MultiAgentPreview /> },
   { name: "StudyHub", tag: "EdTech", node: <StudyHubPreview /> },
 ];
@@ -20,7 +19,7 @@ const SLOTS = [
 /** Fanned stack of real project previews; the front card cycles to the back every few seconds or on click. */
 export default function ProjectDeck() {
   const still = useReducedMotion();
-  const [order, setOrder] = useState([0, 1, 2]);
+  const [order, setOrder] = useState(() => CARDS.map((_, i) => i));
   const shuffle = () => setOrder(([a, ...rest]) => [...rest, a]);
 
   useEffect(() => {
@@ -33,11 +32,14 @@ export default function ProjectDeck() {
 
   return (
     <div className="relative pt-12">
-      <button
-        type="button"
+      <div
+        role="button"
+        tabIndex={0}
         onClick={shuffle}
+        onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), shuffle())}
         aria-label={`Showing ${front.name}. Show next project`}
-        className="relative block aspect-[4/3.4] w-full cursor-pointer"
+        className="relative w-full cursor-pointer"
+        style={{ aspectRatio: "4 / 3.4" }}
       >
         {order.map((cardIdx, slot) => {
           const s = SLOTS[slot];
@@ -54,7 +56,7 @@ export default function ProjectDeck() {
             </motion.div>
           );
         })}
-      </button>
+      </div>
 
       {/* Label sticker tracks the front card */}
       <motion.div

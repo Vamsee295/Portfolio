@@ -70,7 +70,7 @@ export function MultiAgentPreview() {
         <div className="w-4 h-4 rounded-full bg-[#191614] flex items-center justify-center flex-shrink-0">
           <span className="text-[7px] text-white font-bold">U</span>
         </div>
-        <span className="text-[9px] text-[#6B615A]">"I need help with my billing issue!"</span>
+        <span className="text-[9px] text-[#6B615A]">&ldquo;I need help with my billing issue!&rdquo;</span>
       </div>
 
       <div className="text-center text-[#C9BCA8] text-[10px] leading-none">↓</div>
@@ -103,76 +103,6 @@ export function MultiAgentPreview() {
       <div className="bg-[#FBF8F2] border border-[#DDD2C1] rounded-lg px-3 py-1.5 flex justify-between items-center shadow-sm">
         <div className="text-[8px] font-bold text-[#191614] tracking-wider">MongoDB Analytics</div>
         <div className="text-[8px] text-[#2F6F6A] font-medium">Logged ✓</div>
-      </div>
-    </div>
-  );
-}
-
-// ─── EduRisk Preview ────────────────────────────────────────
-export function EduRiskPreview() {
-  return (
-    <div className="w-full h-full bg-[#F5EFE6] overflow-hidden font-mono text-xs">
-      {/* Browser chrome */}
-      <div className="bg-[#ECE3D4] border-b border-[#DDD2C1] px-3 py-2 flex items-center gap-2">
-        <div className="flex gap-1.5">
-          <div className="w-2.5 h-2.5 rounded-full bg-[#C8603A]" />
-          <div className="w-2.5 h-2.5 rounded-full bg-[#E3A72F]" />
-          <div className="w-2.5 h-2.5 rounded-full bg-[#7CC9B2]" />
-        </div>
-        <div className="flex-1 bg-[#FBF8F2] rounded border border-[#DDD2C1] h-4 mx-2 flex items-center px-2 justify-center">
-          <span className="text-[8px] text-[#8C8178]">edurisk.local / student-profile</span>
-        </div>
-      </div>
-
-      <div className="p-4 h-full flex flex-col">
-        <div className="flex items-center justify-between mb-3">
-          <div>
-            <div className="text-[10px] font-semibold text-[#191614] tracking-wide">Student #8492</div>
-            <div className="text-[8px] text-[#6B615A]">Random Forest / SHAP Analysis</div>
-          </div>
-          <div className="bg-[#F6D9CB] text-[#C8603A] text-[8px] font-bold px-2 py-0.5 rounded-full">
-            HIGH RISK
-          </div>
-        </div>
-
-        {/* Risk indicator */}
-        <div className="bg-[#FBF8F2] border border-[#DDD2C1] rounded-lg p-3 mb-3 flex items-center justify-between shadow-sm">
-          <div>
-            <div className="text-[8px] text-[#6B615A] mb-0.5">PREDICTED DROPOUT PROBABILITY</div>
-            <div className="text-xl font-black text-[#191614]">82%</div>
-            <div className="text-[8px] text-[#C8603A] font-medium">↑ Increasing (WebSocket)</div>
-          </div>
-          <div className="relative w-10 h-10">
-            <svg viewBox="0 0 40 40" className="w-full h-full -rotate-90">
-              <circle cx="20" cy="20" r="16" fill="none" stroke="#ECE3D4" strokeWidth="4" />
-              <circle cx="20" cy="20" r="16" fill="none" stroke="#C8603A" strokeWidth="4"
-                strokeDasharray="82 100" strokeLinecap="round" />
-            </svg>
-          </div>
-        </div>
-
-        {/* SHAP Explainability indicators */}
-        <div className="flex-1 space-y-1.5">
-          <div className="text-[7px] text-[#8C8178] font-semibold tracking-wider mb-1">SHAP FEATURE IMPACT</div>
-          {[
-            { label: "Low Engagement",  impact: "+0.42", color: "#C8603A", width: "80%" },
-            { label: "Missed Deadlines", impact: "+0.21", color: "#E3A72F", width: "50%" },
-            { label: "Past Grades", impact: "-0.15", color: "#2F6F6A", width: "35%" },
-          ].map(({ label, impact, color, width }) => (
-            <div key={label} className="flex items-center justify-between gap-2">
-              <span className="text-[8px] text-[#6B615A] w-20 truncate">{label}</span>
-              <div className="flex-1 h-1.5 bg-[#ECE3D4] rounded-full overflow-hidden">
-                <div className="h-full rounded-full" style={{ background: color, width }} />
-              </div>
-              <span className="text-[8px] font-medium" style={{ color }}>{impact}</span>
-            </div>
-          ))}
-        </div>
-        
-        {/* Intervention Button */}
-        <div className="mt-2 bg-[#191614] text-white text-[9px] font-semibold text-center py-1.5 rounded cursor-pointer hover:bg-[#3A332E] transition-colors">
-          TRIGGER FACULTY INTERVENTION
-        </div>
       </div>
     </div>
   );

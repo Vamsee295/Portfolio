@@ -16,7 +16,7 @@ export interface CaseStudy {
   demoUrl?: string;
   prevSlug: string;
   nextSlug: string;
-  previewType: "studyhub" | "multiagent" | "edurisk";
+  previewType: "studyhub" | "multiagent";
   
   // Section 01: Problem
   problem: {
@@ -93,7 +93,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     primaryStack: ["Next.js", "React", "Tailwind CSS"],
     architectureSummary: "Next.js Learning Experience",
     demoUrl: "https://openpath-five.vercel.app/",
-    prevSlug: "edurisk",
+    prevSlug: "multi-agent-ai",
     nextSlug: "multi-agent-ai",
     previewType: "studyhub",
     
@@ -234,7 +234,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     architectureSummary: "Compound Query Routing & Synthesis",
     githubUrl: "https://github.com/Vamsee295/Multi-Agent-AI",
     prevSlug: "studyhub",
-    nextSlug: "edurisk",
+    nextSlug: "studyhub",
     previewType: "multiagent",
     
     problem: {
@@ -370,163 +370,4 @@ export const caseStudies: Record<string, CaseStudy> = {
     ]
   },
 
-  "edurisk": {
-    slug: "edurisk",
-    id: "student-dropout-risk",
-    number: "03",
-    title: "EduRisk",
-    category: "Full Product Engineering / ML / Analytics",
-    tagline: "A comprehensive college academic platform featuring 3 role-based portals, integrating Random Forest ML prediction and SHAP explainability into actionable workflows.",
-    status: "COMPLETED",
-    role: "Full Stack ML Engineer",
-    projectType: "Academic Intelligence Platform",
-    primaryStack: ["Python", "scikit-learn", "FastAPI", "React", "MySQL"],
-    architectureSummary: "3-Portal Service-Oriented Architecture",
-    githubUrl: "https://github.com/Vamsee295/Student-dropout-risk-dashboard",
-    prevSlug: "multi-agent-ai",
-    nextSlug: "studyhub",
-    previewType: "edurisk",
-    
-    problem: {
-      summary: "Many colleges do not have a comprehensive digital portal unless they are part of a massive university ecosystem. Furthermore, educational institutions collect vast amounts of data but fail to identify at-risk students proactively. Simply outputting an ML 'risk score' is useless to educators who need to know WHY a student is failing in order to intervene.",
-      points: [
-        {
-          title: "Fragmented Operations",
-          description: "Students, faculty, and deans operate in silos without a unified platform for academic management."
-        },
-        {
-          title: "The ML Black Box Problem",
-          description: "A machine learning model is not actionable if administrators don't trust or understand its reasoning."
-        }
-      ]
-    },
-
-    idea: {
-      statement: "Build a complete academic intelligence and management platform with distinct portals for Students, Faculty, and Deans. Machine learning is integrated as a decision-support layer, using a Random Forest classifier to predict dropout risk and SHAP to inherently explain the reasoning, allowing faculty to execute a closed-loop intervention workflow.",
-      flowSteps: [
-        { step: "1", label: "DATA", desc: "Academic, attendance & behavioral signals" },
-        { step: "2", label: "PROCESSING", desc: "FastAPI routes & ML feature processing" },
-        { step: "3", label: "PREDICTION", desc: "Random Forest classification" },
-        { step: "4", label: "EXPLAINABILITY", desc: "SHAP deconstructs the risk factors" },
-        { step: "5", label: "INTERVENTION", desc: "Faculty acts on real-time insights" }
-      ]
-    },
-
-    architecture: {
-      overview: "A robust service-oriented architecture combining a React frontend tailored via RBAC, a FastAPI backend serving ML predictions & WebSocket events, MySQL for relational persistence, and a scikit-learn pipeline.",
-      nodes: [
-        { layer: "User Interface", component: "React / 3 Portals", detail: "Distinct views for Student, Faculty, and Dean" },
-        { layer: "API & Auth", component: "FastAPI / JWT / WebSockets", detail: "Real-time updates, auth, and intervention routing" },
-        { layer: "Data Layer", component: "MySQL 8 / SQLAlchemy", detail: "Strict relational schema for academic records" },
-        { layer: "ML Pipeline", component: "Random Forest / SHAP", detail: "Predictive classification and feature explainability" }
-      ]
-    },
-
-    theory: [
-      {
-        title: "Role-Based Access Control (RBAC)",
-        concept: "System Security & UX",
-        whatItIs: "An architecture where user roles determine both data permissions and the available features in the application.",
-        whyUseful: "A college platform requires strict boundaries. A student must only see their own weak-area heatmaps, a faculty member monitors their classes, and a Dean acts as an institutional command center.",
-        howUsed: "JWT authentication strictly partitions the React frontend into three distinct portals (Student, Faculty, Dean) backed by FastAPI permission validation."
-      },
-      {
-        title: "Educational Analytics",
-        concept: "Data vs Insight",
-        whatItIs: "The transformation of raw academic signals (Data) into actionable performance indicators (Insight).",
-        whyUseful: "Telling a student 'Attendance = 72%' is raw data. Identifying that 'Attendance is becoming a critical risk factor for your academic trajectory' is a valuable insight.",
-        howUsed: "The Student portal visualizes weak areas and activity heatmaps, helping them plan improvement strategies rather than just viewing raw grades."
-      },
-      {
-        title: "Explainable AI (XAI)",
-        concept: "SHAP (SHapley Additive exPlanations)",
-        whatItIs: "A game-theoretic approach to explain the output of any machine learning model by assigning a contribution value to each specific feature.",
-        whyUseful: "Educators need to know if a 'High Risk' prediction is due to poor attendance, failing grades, or low engagement in order to take the correct action.",
-        howUsed: "The ML pipeline returns both the risk classification AND the SHAP values, visualizing exactly which positive or negative factors drove the prediction."
-      },
-      {
-        title: "The Intervention Loop",
-        concept: "Decision Support Workflows",
-        whatItIs: "A workflow system designed to Monitor → Identify Risk → Understand Why → Intervene → Track → Evaluate.",
-        whyUseful: "It shifts the system from a passive dashboard to an active operational tool.",
-        howUsed: "Faculty use the SHAP explanations to initiate logged interventions, track student progress, and evaluate the outcome over the semester."
-      }
-    ],
-
-    features: [
-      {
-        title: "3 Role-Based Portals",
-        description: "Distinct, feature-rich dashboards for Students, Faculty, and Institutional Deans."
-      },
-      {
-        title: "AI Risk Prediction",
-        description: "Accurate classification of student dropout risk using a trained Random Forest model."
-      },
-      {
-        title: "Explainable Predictions (SHAP)",
-        description: "Deconstructs black-box predictions into understandable, actionable feature contributions."
-      },
-      {
-        title: "Real-Time WebSockets",
-        description: "Instantaneous dashboard updates via FastAPI WebSockets without page reloads."
-      },
-      {
-        title: "Intervention Management",
-        description: "Closed-loop workflow allowing faculty to log, track, and evaluate the outcome of student interventions."
-      }
-    ],
-
-    decisions: [
-      {
-        decision: "FastAPI Backend",
-        why: "Provides incredibly fast asynchronous endpoint execution and native WebSocket support, which is critical for the real-time intervention tracking.",
-        tradeoff: "Slightly higher learning curve for ORM management (SQLAlchemy) compared to Node.js frameworks."
-      },
-      {
-        decision: "MySQL for Data Storage",
-        why: "Educational data is highly structured and relational (Users → Courses → Enrollments → Interventions). Strict ACID compliance is mandatory to prevent academic record corruption.",
-        tradeoff: "Requires strict schema migrations and rigid data models compared to NoSQL approaches."
-      },
-      {
-        decision: "Random Forest over Deep Learning",
-        why: "Tabular, structured academic data rarely benefits from deep neural networks. Random Forest trains faster, requires less data, and is fundamentally easier to integrate with SHAP explainability.",
-        tradeoff: "May not capture extremely complex, unstructured non-linear relationships as effectively as deep learning."
-      }
-    ],
-
-    challenges: [
-      {
-        challenge: "Providing Different Experiences for 3 Roles",
-        approach: "Architected a strict RBAC system where the frontend conditionally renders entirely different routing trees and dashboard layouts based on the decoded JWT claims.",
-        lesson: "Complex B2B/Enterprise software requires thinking in personas, not just features."
-      },
-      {
-        challenge: "Making ML Predictions Understandable",
-        approach: "Integrating SHAP was only half the battle; the UI had to translate mathematical feature contributions into plain-English insights for non-technical faculty members.",
-        lesson: "A machine learning model is entirely useless if the end-user doesn't trust or understand the output."
-      }
-    ],
-
-    outcome: {
-      summary: "Engineered a comprehensive, production-ready academic operating platform that prioritizes human explainability and actionable intervention workflows.",
-      highlights: [
-        "Built and secured 3 distinct organizational portals (Student, Faculty, Dean).",
-        "Successfully deployed an explainable Random Forest pipeline via FastAPI.",
-        "Integrated real-time WebSocket communication for instant intervention tracking."
-      ]
-    },
-
-    learnings: [
-      "Working with explainable ML (XAI) bridges the gap between data science and product design.",
-      "Building the 'Intervention Loop' taught me that software should support human workflows, not just display data.",
-      "Managing a full stack (MySQL, FastAPI, ML Models, Next.js, WebSockets) requires strict architectural separation of concerns."
-    ],
-
-    futureRoadmap: [
-      "Implement longitudinal risk tracking (visualizing risk across multiple semesters).",
-      "Develop model calibration and drift-detection pipelines to maintain accuracy over years.",
-      "Add intervention outcome analytics (determining which intervention strategies work best).",
-      "Expand the Student portal with AI-driven study planning based on weak-area heatmaps."
-    ]
-  }
 };

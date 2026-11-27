@@ -12,7 +12,6 @@ const ease = [0.6, 0, 0.3, 1] as const;
 
 // Each prompt types out, then the chip names the project that answers it.
 const PROMPTS = [
-  { text: "predict which students might drop out", chip: "EduRisk", color: "var(--accent)" },
   { text: "route a support ticket across 3 agents", chip: "Multi-Agent AI", color: "var(--teal)" },
   { text: "build a learning platform for coders", chip: "StudyHub", color: "var(--ink)" },
   { text: "forecast next quarter's sales", chip: "Labs", color: "var(--accent-d)" },
@@ -75,7 +74,7 @@ export default function Hero() {
   const mobile = useViewMode().effectiveMode === "mobile";
 
   return (
-    <section id="hero" aria-label="Hero section" className="relative flex min-h-screen items-center overflow-hidden pt-24 pb-16">
+    <section id="hero" aria-label="Hero section" className="relative flex min-h-screen items-center overflow-hidden pt-20 pb-12 sm:pt-24 sm:pb-16">
       <div className={`relative z-10 mx-auto grid w-full grid-cols-[minmax(0,1fr)] max-w-[1180px] items-center gap-14 px-[clamp(18px,4vw,40px)] ${mobile ? "" : "lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]"}`}>
         <div>
           <motion.p
@@ -88,7 +87,7 @@ export default function Hero() {
           </motion.p>
 
           <h1
-            className="mt-2 flex flex-col gap-1.5 sm:gap-2 font-display text-[clamp(3.6rem,9.5vw,8.4rem)] uppercase leading-[0.95] text-ink"
+            className="mt-2 flex flex-col gap-1.5 sm:gap-2 font-display text-[clamp(3.6rem,min(9.5vw,13vh),8.4rem)] uppercase leading-[0.95] text-ink"
             aria-label={profile.tagline}
           >
             <Line delay={0.15}>I build</Line>
@@ -108,7 +107,7 @@ export default function Hero() {
           </h1>
 
           <motion.p
-            className="mt-6 max-w-[34rem] text-[17px] leading-relaxed text-[var(--body)]"
+            className="mt-5 max-w-[34rem] text-[17px] leading-relaxed text-[var(--body)]"
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.6 }}
@@ -116,11 +115,11 @@ export default function Hero() {
             {profile.bio}
           </motion.p>
 
-          <motion.div className="mt-8 max-w-[38rem]" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.75 }}>
+          <motion.div className="mt-6 max-w-[38rem]" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.75 }}>
             <PromptBar />
           </motion.div>
 
-          <motion.div className="mt-8 flex flex-wrap items-center gap-4" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.9 }}>
+          <motion.div className="mt-6 flex flex-wrap items-center gap-4" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.9 }}>
             <button onClick={scrollToWork} className="btn-stk" aria-label="Explore selected projects">
               Explore my work <ArrowRight size={18} aria-hidden />
             </button>
@@ -135,7 +134,7 @@ export default function Hero() {
         </div>
 
         <motion.div
-          className={`relative mx-auto w-[min(92%,440px)] ${mobile ? "" : "lg:mr-0"}`}
+          className={`relative mx-auto w-[min(82%,440px)] sm:w-[min(92%,440px)] ${mobile ? "" : "lg:mr-0"}`}
           initial={{ opacity: 0, y: 60, rotate: 8 }}
           animate={{ opacity: 1, y: 0, rotate: 0 }}
           transition={{ duration: 0.9, delay: 0.5, ease }}

@@ -1,69 +1,40 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ArrowDown } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import type { CaseStudy } from "../../data/caseStudies";
+import { ease } from "../common/motion";
+import CsSection from "./CsSection";
 
 export default function IdeaFlowSection({ study }: { study: CaseStudy }) {
+  const still = useReducedMotion();
+  const steps = study.idea.flowSteps;
   return (
-    <section className="px-6 max-w-5xl mx-auto py-20 border-t border-[#ECE3D4]">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.6 }}
-      >
-        <h2 className="font-display text-[clamp(2.2rem,4.5vw,3.6rem)] uppercase leading-none text-ink mb-8">
-          02 / The Idea
-        </h2>
-        
-        <p className="text-xl text-[#191614] font-medium leading-relaxed mb-16 max-w-3xl">
-          {study.idea.statement}
-        </p>
+    <CsSection n="02" label="The idea" title="The" mark="plan" aside="how a user moves through it →">
+      <p className="max-w-3xl text-xl leading-relaxed text-ink sm:text-2xl">{study.idea.statement}</p>
 
-        {/* Vertical Pipeline Flow */}
-        <div className="flex flex-col items-center max-w-2xl mx-auto relative">
-          {study.idea.flowSteps.map((step, index) => (
-            <div key={step.step} className="w-full flex flex-col items-center">
-              
-              {/* Step Card */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.4, delay: index * 0.1 }}
-                className="w-full bg-card border-2 border-ink rounded-xl p-5 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.02)] flex items-center justify-between z-10"
-              >
-                <div className="flex items-center gap-4">
-                  <div className="flex items-center justify-center w-8 h-8 rounded-full bg-card border-2 border-ink text-[10px] font-mono font-bold text-[#6B615A]">
-                    {step.step}
-                  </div>
-                  <span className="text-sm font-bold tracking-widest text-[#191614] uppercase">
-                    {step.label}
-                  </span>
-                </div>
-                <span className="text-sm text-[#6B615A] hidden sm:block text-right">
-                  {step.desc}
-                </span>
-              </motion.div>
-
-              {/* Connecting Arrow */}
-              {index !== study.idea.flowSteps.length - 1 && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  whileInView={{ opacity: 1, height: 40 }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.4, delay: index * 0.1 + 0.2 }}
-                  className="flex flex-col items-center justify-center py-2 text-[#C9BCA8]"
-                >
-                  <div className="w-[1px] h-6 bg-gradient-to-b from-[#DDD2C1] to-transparent mb-1" />
-                  <ArrowDown size={14} className="opacity-50" />
-                </motion.div>
-              )}
+      {/* Phones: vertical rail. Wider screens: a row of stickers joined by a dashed line. */}
+      <ol className="relative mt-12 grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-[repeat(var(--n),minmax(0,1fr))] md:gap-4" style={{ "--n": steps.length } as React.CSSProperties}>
+        <span aria-hidden className="absolute bottom-6 left-[22px] top-6 border-l-2 border-dashed border-ink/40 md:hidden" />
+        <span aria-hidden className="absolute left-8 right-8 top-[22px] hidden border-t-2 border-dashed border-ink/40 md:block" />
+        {steps.map((s, i) => (
+          <motion.li
+            key={s.step}
+            className="relative grid grid-cols-[46px_minmax(0,1fr)] items-start gap-4 md:block"
+            initial={still ? false : { opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.5, delay: i * 0.08, ease }}
+          >
+            <span className="relative grid h-[46px] w-[46px] place-items-center rounded-full border-[2.5px] border-ink bg-accent font-display text-xl text-paper shadow-[2px_3px_0_var(--ink)]">
+              {s.step}
+            </span>
+            <div className="md:mt-4">
+              <h3 className="font-display text-2xl uppercase leading-none text-ink">{s.label}</h3>
+              <p className="mt-1.5 text-[var(--body)]">{s.desc}</p>
             </div>
-          ))}
-        </div>
-      </motion.div>
-    </section>
+          </motion.li>
+        ))}
+      </ol>
+    </CsSection>
   );
 }

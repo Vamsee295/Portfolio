@@ -1,19 +1,22 @@
 "use client";
 
 import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { profile } from "../../data/profile";
 import { Marked, Reveal, ease } from "../common/motion";
 
 export default function ExperienceEducation() {
   const still = useReducedMotion();
+  // Phones show the two latest roles first; the rest sit behind a toggle. Wider screens show all.
+  const [showAll, setShowAll] = useState(false);
+  const hiddenCount = Math.max(0, profile.experience.length - 2);
   const timelineRef = useRef<HTMLOListElement>(null);
   // The orange rail fills as the timeline scrolls past the middle of the screen.
   const { scrollYProgress } = useScroll({ target: timelineRef, offset: ["start 60%", "end 60%"] });
   const rail = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
 
   return (
-    <section id="experience" aria-labelledby="experience-heading" className="dots-night relative bg-night py-28 text-paper">
+    <section id="experience" aria-labelledby="experience-heading" className="dots-night relative bg-night py-16 sm:py-28 text-paper">
       <div className="mx-auto max-w-[1180px] px-[clamp(18px,4vw,40px)]">
         <Reveal className="flex flex-wrap items-end justify-between gap-6">
           <div>
@@ -25,8 +28,8 @@ export default function ExperienceEducation() {
           <p className="-rotate-2 font-hand text-2xl text-[var(--mint)]">{profile.experience.length} internships, one degree in progress</p>
         </Reveal>
 
-        <div className="mt-20 grid grid-cols-[minmax(0,1fr)] items-start gap-16 lg:grid-cols-[minmax(0,1fr)_360px]">
-          <ol ref={timelineRef} className="relative space-y-10 pl-9 sm:pl-12">
+        <div className="mt-12 sm:mt-20 grid grid-cols-[minmax(0,1fr)] items-start gap-10 sm:gap-16 lg:grid-cols-[minmax(0,1fr)_360px]">
+          <ol ref={timelineRef} className="relative space-y-8 sm:space-y-10 pl-9 sm:pl-12">
             <span aria-hidden className="absolute bottom-0 left-[7px] top-0 w-[3px] rounded-full bg-paper/10 sm:left-[11px]" />
             <motion.span
               aria-hidden
@@ -39,7 +42,7 @@ export default function ExperienceEducation() {
               return (
                 <motion.li
                   key={exp.id || i}
-                  className="relative"
+                  className={`relative ${i >= 2 && !showAll ? "hidden sm:block" : ""}`}
                   initial={still ? false : { opacity: 0, x: 30 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, amount: 0.3 }}
@@ -58,7 +61,7 @@ export default function ExperienceEducation() {
                     )}
                   </div>
 
-                  <div className="mt-3 rounded-2xl border-2 border-paper/15 bg-[#1F1B18] p-6 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-accent sm:p-7">
+                  <div className="mt-3 rounded-2xl border-2 border-paper/15 bg-[#1F1B18] p-5 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-accent sm:p-7">
                     <h3 className="font-display text-[clamp(1.6rem,2.6vw,2.1rem)] uppercase leading-none">{exp.role}</h3>
                     <p className="mt-2 font-cond text-base font-bold uppercase tracking-[0.12em] text-[var(--accent-l)]">{exp.company}</p>
                     <p className="mt-4 leading-relaxed text-paper/70">{exp.description}</p>
@@ -76,6 +79,15 @@ export default function ExperienceEducation() {
               );
             })}
           </ol>
+          {hiddenCount > 0 && !showAll && (
+            <button
+              type="button"
+              onClick={() => setShowAll(true)}
+              className="btn-stk -mt-4 ml-9 !border-paper !px-4 !py-2.5 !text-base sm:hidden"
+            >
+              Show {hiddenCount} more
+            </button>
+          )}
 
           <Reveal delay={0.1} className="lg:sticky lg:top-28">
             <div className="stk rotate-2 p-7 text-ink transition-transform duration-300 hover:rotate-0">

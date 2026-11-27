@@ -4,6 +4,7 @@ import TechStrip from "./Components/tech-strip/TechStrip";
 import ProjectsSection from "./Components/projects/ProjectsSection";
 import About from "./Components/about/About";
 import ExperienceEducation from "./Components/experience/ExperienceEducation";
+import GitHubActivity from "./Components/github/GitHubActivity";
 import Certifications from "./Components/certifications/Certifications";
 import Skills from "./Components/skills/Skills";
 import FinalCTA from "./Components/footer/FinalCTA";
@@ -21,6 +22,7 @@ export default function Home() {
         <ProjectsSection />
         <About />
         <ExperienceEducation />
+        <GitHubActivity />
         <Certifications />
         <Skills />
         <FinalCTA />

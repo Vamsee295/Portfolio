@@ -46,7 +46,7 @@ export default function CaseStudyNavigation({ study, prevTitle, nextTitle }: { s
           <span className="mt-2 block font-display text-2xl uppercase leading-none text-ink">{prevTitle}</span>
         </Link>
 
-        <Link href="/#work" className="text-center font-cond text-sm font-bold uppercase tracking-[0.14em] text-[var(--mute)] hover:text-accent">
+        <Link href="/#work" className="py-2 text-center font-cond text-sm font-bold uppercase tracking-[0.14em] text-[var(--mute)] hover:text-accent">
           All work
         </Link>
 

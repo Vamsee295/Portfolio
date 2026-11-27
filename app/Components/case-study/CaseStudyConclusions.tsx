@@ -1,132 +1,96 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import type { CaseStudy } from "../../data/caseStudies";
+import { ease } from "../common/motion";
+import CsSection from "./CsSection";
 
 export function ChallengesSection({ study }: { study: CaseStudy }) {
-  if (!study.challenges || study.challenges.length === 0) return null;
+  const still = useReducedMotion();
+  if (!study.challenges?.length) return null;
 
   return (
-    <section className="px-6 max-w-5xl mx-auto py-20 border-t border-[#ECE3D4]">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.6 }}
-      >
-        <h2 className="font-display text-[clamp(2.2rem,4.5vw,3.6rem)] uppercase leading-none text-ink mb-12">
-          07 / Challenges
-        </h2>
-        
-        <div className="space-y-8">
-          {study.challenges.map((challenge, index) => (
-            <motion.div
-              key={challenge.challenge}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="grid md:grid-cols-3 gap-6 bg-card border-2 border-ink rounded-xl p-8 shadow-sm shadow-[4px_5px_0_var(--ink)]"
-            >
-              <div>
-                <span className="text-[10px] font-mono font-bold tracking-[0.15em] text-[#C8603A] uppercase block mb-2">
-                  Challenge
-                </span>
-                <p className="font-display text-2xl uppercase leading-none text-ink">{challenge.challenge}</p>
-              </div>
-              
-              <div>
-                <span className="text-[10px] font-mono font-bold tracking-[0.15em] text-[#2F6F6A] uppercase block mb-2">
-                  Approach
-                </span>
-                <p className="text-sm text-[#3A332E] leading-relaxed">{challenge.approach}</p>
-              </div>
-              
-              <div>
-                <span className="text-[10px] font-mono font-bold tracking-[0.15em] text-[#2F6F6A] uppercase block mb-2">
-                  Lesson
-                </span>
-                <p className="text-sm text-[#3A332E] leading-relaxed">{challenge.lesson}</p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </motion.div>
-    </section>
+    <CsSection n="07" label="Challenges" title="What got" mark="hard">
+      <ol className="space-y-10">
+        {study.challenges.map((c, i) => (
+          <motion.li
+            key={c.challenge}
+            className="grid grid-cols-[minmax(0,1fr)] gap-4 border-t-2 border-dashed border-[var(--line)] pt-8 md:grid-cols-[80px_minmax(0,1fr)_minmax(0,1.2fr)] md:gap-8"
+            initial={still ? false : { opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.55, ease }}
+          >
+            <span className="font-display text-5xl leading-none text-accent">{String(i + 1).padStart(2, "0")}</span>
+            <h3 className="font-display text-3xl uppercase leading-[0.95] text-ink">{c.challenge}</h3>
+            <div>
+              <p className="leading-relaxed text-[var(--body)]">{c.approach}</p>
+              <p className="mt-4 -rotate-1 font-hand text-2xl leading-snug text-[var(--teal)]">lesson: {c.lesson}</p>
+            </div>
+          </motion.li>
+        ))}
+      </ol>
+    </CsSection>
   );
 }
 
 export function OutcomeSection({ study }: { study: CaseStudy }) {
+  const still = useReducedMotion();
   return (
-    <section className="px-6 max-w-5xl mx-auto py-20 border-t border-[#ECE3D4]">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.6 }}
-      >
-        <h2 className="font-display text-[clamp(2.2rem,4.5vw,3.6rem)] uppercase leading-none text-ink mb-8">
-          08 / Outcome
-        </h2>
-        
-        <div className="bg-card border-2 border-ink rounded-2xl p-8 md:p-12 shadow-[0_8px_30px_rgba(15,23,42,0.06)] transition-all duration-300 hover:shadow-[0_12px_35px_rgba(15,23,42,0.08)]">
-          <p className="text-xl font-medium leading-relaxed mb-8 text-[#191614]">
-            "{study.outcome.summary}"
-          </p>
-          <ul className="space-y-4">
-            {study.outcome.highlights.map((highlight, index) => (
-              <li key={index} className="flex items-start gap-4">
-                <span className="text-[#2F6F6A] font-bold mt-0.5">✓</span>
-                <span className="text-[#3A332E] text-sm leading-relaxed font-normal">{highlight}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </motion.div>
-    </section>
+    <CsSection n="08" label="Outcome" title="Where it" mark="landed">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+        <p className="font-display text-[clamp(1.9rem,3.6vw,3rem)] uppercase leading-[1] text-ink">{study.outcome.summary}</p>
+        <ul className="stk space-y-4 p-6 sm:p-7">
+          {study.outcome.highlights.map((h, i) => (
+            <motion.li
+              key={h}
+              className="flex items-start gap-3 leading-relaxed text-[var(--body)]"
+              initial={still ? false : { opacity: 0, x: 16 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: 0.15 + i * 0.12, ease }}
+            >
+              <span aria-hidden className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md border-2 border-ink bg-[var(--mint)] text-xs font-bold text-ink">
+                ✓
+              </span>
+              {h}
+            </motion.li>
+          ))}
+        </ul>
+      </div>
+    </CsSection>
   );
 }
 
 export function LearningsSection({ study }: { study: CaseStudy }) {
-  if (!study.learnings || study.learnings.length === 0) return null;
+  if (!study.learnings?.length) return null;
 
   return (
-    <section className="px-6 max-w-5xl mx-auto py-20 border-t border-[#ECE3D4]">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.6 }}
-        className="grid md:grid-cols-2 gap-12"
-      >
-        <div>
-          <h2 className="font-display text-[clamp(2.2rem,4.5vw,3.6rem)] uppercase leading-none text-ink mb-8">
-            09 / What I Learned
-          </h2>
-          <ul className="space-y-6">
-            {study.learnings.map((learning, index) => (
-              <li key={index} className="flex items-start gap-4 text-sm text-[#3A332E] leading-relaxed">
-                <span className="text-[#8C8178] font-mono opacity-50">0{index + 1}</span>
-                {learning}
-              </li>
-            ))}
-          </ul>
-        </div>
-        
-        <div>
-          <h2 className="font-display text-[clamp(2.2rem,4.5vw,3.6rem)] uppercase leading-none text-ink mb-8">
-            10 / Next Steps
-          </h2>
-          <ul className="space-y-6">
-            {study.futureRoadmap.map((roadmap, index) => (
-              <li key={index} className="flex items-start gap-4 text-sm text-[#3A332E] leading-relaxed">
-                <span className="text-[#8C8178] font-mono opacity-50">→</span>
-                {roadmap}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </motion.div>
-    </section>
+    <CsSection n="09" label="Takeaways" title="What I" mark="learned" aside="and what's next">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+        <ol className="space-y-6">
+          {study.learnings.map((l, i) => (
+            <li key={l} className="grid grid-cols-[52px_minmax(0,1fr)] gap-4">
+              <span className="font-display text-4xl leading-none text-accent">{String(i + 1).padStart(2, "0")}</span>
+              <p className="text-lg leading-relaxed text-ink">{l}</p>
+            </li>
+          ))}
+        </ol>
+
+        {study.futureRoadmap?.length > 0 && (
+          <div className="rounded-2xl border-[2.5px] border-dashed border-ink p-6 sm:p-7">
+            <p className="font-cond text-sm font-bold uppercase tracking-[0.14em] text-[var(--mute)]">Next up</p>
+            <ul className="mt-4 space-y-3">
+              {study.futureRoadmap.map((r) => (
+                <li key={r} className="flex items-start gap-3 leading-relaxed text-[var(--body)]">
+                  <span aria-hidden className="mt-2 h-2.5 w-2.5 shrink-0 rotate-45 border-2 border-ink bg-gold" />
+                  {r}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </CsSection>
   );
 }

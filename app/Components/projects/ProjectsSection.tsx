@@ -8,7 +8,7 @@ import ProjectCard from "./ProjectCard";
 
 export default function ProjectsSection() {
   return (
-    <section id="work" aria-labelledby="projects-heading" className="relative mx-auto max-w-[1180px] px-[clamp(18px,4vw,40px)] py-28">
+    <section id="work" aria-labelledby="projects-heading" className="relative mx-auto max-w-[1180px] px-[clamp(18px,4vw,40px)] py-16 sm:py-28">
       <Reveal className="mb-16 flex flex-wrap items-end justify-between gap-6">
         <div>
           <p className="font-mono text-xs tracking-[0.2em] text-[var(--mute)]">01 / SELECTED WORK</p>
@@ -19,16 +19,16 @@ export default function ProjectsSection() {
             Intelligent systems, software tools and applications — focused on AI/ML, software engineering and data.
           </p>
         </div>
-        <p className="rotate-2 font-hand text-2xl text-[var(--teal)]">the three i&rsquo;m proudest of ↓</p>
+        <p className="rotate-2 font-hand text-2xl text-[var(--teal)]">the two i&rsquo;m proudest of ↓</p>
       </Reveal>
 
-      <div className="flex flex-col gap-12">
+      <div className="flex flex-col gap-8 sm:gap-12">
         {projects.filter((p) => p.featured).map((project, i) => (
           <ProjectCard key={project.id} project={project} index={i} />
         ))}
       </div>
 
-      <Reveal className="mt-16">
+      <Reveal className="mt-10 sm:mt-16">
         <Link
           href="/playground"
           className="group dots-night relative flex flex-col gap-8 overflow-hidden rounded-2xl border-[2.5px] border-ink bg-night p-8 text-paper shadow-[5px_6px_0_var(--ink)] transition-transform duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 lg:flex-row lg:items-center lg:justify-between lg:p-12"

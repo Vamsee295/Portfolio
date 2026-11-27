@@ -4,13 +4,12 @@ import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, GitBranch } from "lucide-react";
 import type { CaseStudy } from "../../data/caseStudies";
-import { StudyHubPreview, MultiAgentPreview, EduRiskPreview } from "../projects/ProjectPreviews";
+import { StudyHubPreview, MultiAgentPreview } from "../projects/ProjectPreviews";
 import { ease } from "../common/motion";
 
 const previewMap: Record<string, React.ReactNode> = {
   studyhub: <StudyHubPreview />,
   multiagent: <MultiAgentPreview />,
-  edurisk: <EduRiskPreview />,
 };
 
 const statusColor: Record<string, string> = {
@@ -29,7 +28,7 @@ export default function CaseStudyHero({ study }: { study: CaseStudy }) {
   return (
     <section className="mx-auto max-w-[1180px] px-[clamp(18px,4vw,40px)] pb-20 pt-32">
       <motion.div {...rise(0)}>
-        <Link href="/#work" className="inline-flex items-center gap-2 font-cond text-sm font-bold uppercase tracking-[0.14em] text-[var(--mute)] hover:text-accent">
+        <Link href="/#work" className="inline-flex items-center gap-2 py-2 font-cond text-sm font-bold uppercase tracking-[0.14em] text-[var(--mute)] hover:text-accent">
           <ArrowLeft size={14} aria-hidden /> Back to work
         </Link>
       </motion.div>
@@ -84,7 +83,7 @@ export default function CaseStudyHero({ study }: { study: CaseStudy }) {
           transition={{ duration: 0.9, delay: 0.3, ease }}
           className="relative mx-auto w-full max-w-[540px]"
         >
-          <div className="absolute -inset-6 -z-10 rounded-3xl border-[2.5px] border-ink bg-paper2 [background-image:radial-gradient(rgba(25,22,20,0.12)_1.1px,transparent_1.5px)] [background-size:13px_13px]" />
+          <div className="absolute -inset-3 -z-10 rounded-3xl sm:-inset-6 border-[2.5px] border-ink bg-paper2 [background-image:radial-gradient(rgba(25,22,20,0.12)_1.1px,transparent_1.5px)] [background-size:13px_13px]" />
           <div className="aspect-[4/3.3] overflow-hidden rounded-xl border-[2.5px] border-ink shadow-[6px_7px_0_var(--ink)]">
             {previewMap[study.previewType]}
           </div>

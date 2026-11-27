@@ -21,7 +21,7 @@ export default function Footer() {
               key={l.label}
               href={l.href}
               {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className="font-cond text-lg font-bold uppercase tracking-[0.1em] text-paper/70 underline-offset-4 hover:text-[var(--accent-l)] hover:underline"
+              className="py-1.5 font-cond text-lg font-bold uppercase tracking-[0.1em] text-paper/70 underline-offset-4 hover:text-[var(--accent-l)] hover:underline"
             >
               {l.label}
             </a>
