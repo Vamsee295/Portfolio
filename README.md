@@ -3,42 +3,139 @@
 # 🧡 Vamsee — Portfolio
 
 **I build intelligent software.**
-A hand-crafted, paper-and-ink portfolio for an AI/ML & software engineering student.
+The hand-crafted, paper-and-ink portfolio of an AI/ML & software engineering student.
 
-[![Live site](https://img.shields.io/badge/🌐_Live-portfolio-C8603A?style=for-the-badge)](https://portfolio-jet-eight-c0m22gd6oh.vercel.app)
-[![Next.js](https://img.shields.io/badge/Next.js-16-191614?style=for-the-badge&logo=nextdotjs)](https://nextjs.org)
-[![React](https://img.shields.io/badge/React-19-191614?style=for-the-badge&logo=react)](https://react.dev)
-[![Tailwind](https://img.shields.io/badge/Tailwind-v4-191614?style=for-the-badge&logo=tailwindcss)](https://tailwindcss.com)
-[![Deployed on Vercel](https://img.shields.io/badge/Vercel-auto_deploy-191614?style=for-the-badge&logo=vercel)](https://vercel.com)
+[![Live site](https://img.shields.io/badge/🌐_Visit_the_live_site-C8603A?style=for-the-badge)](https://portfolio-jet-eight-c0m22gd6oh.vercel.app)
+
+![Next.js](https://img.shields.io/badge/Next.js-16-191614?style=flat-square&logo=nextdotjs)
+![React](https://img.shields.io/badge/React-19-191614?style=flat-square&logo=react)
+![Tailwind](https://img.shields.io/badge/Tailwind-v4-191614?style=flat-square&logo=tailwindcss)
+![Framer Motion](https://img.shields.io/badge/Framer_Motion-191614?style=flat-square&logo=framer)
+![Vercel](https://img.shields.io/badge/Vercel-191614?style=flat-square&logo=vercel)
+
+<br>
+
+<img src="docs/readme/intro.gif" alt="Boot loader: VAMSEE rises letter by letter while a mini terminal boots the portfolio" width="720">
+
+<sub>Every fresh visit boots like a terminal: <code>boot vamsee.portfolio</code> → load models → wire agents → ship software.</sub>
 
 </div>
 
 ---
 
-## ✨ What's inside
+## 🎬 Take the tour
 
-| | Feature | What it does |
+> Click any section to open it.
+
+<details open>
+<summary><b>🃏 Hero: a headline, a typing prompt and a deck of live projects</b></summary>
+
+<br>
+
+<div align="center">
+<img src="docs/readme/hero.gif" alt="Hero section with typing prompt bar and the project deck shuffling" width="720">
+</div>
+
+The prompt bar types real requests and names the project that answers them. The fanned deck holds live previews of each project. Tap it to shuffle.
+
+</details>
+
+<details>
+<summary><b>🟧 GitHub heatmap: commits don't lie</b></summary>
+
+<br>
+
+<div align="center">
+<img src="docs/readme/heatmap.gif" alt="Orange GitHub contribution heatmap with hover tooltips" width="720">
+</div>
+
+A year of contributions in the site's own burnt-orange scale, from a bright peach for quiet days to deep rust for big ones. Hover any square for the exact count and date. The data refreshes once a day, with no redeploy.
+
+</details>
+
+<details>
+<summary><b>🧰 Daily drivers: a macOS-style dock</b></summary>
+
+<br>
+
+<div align="center">
+<img src="docs/readme/dock.gif" alt="Tool icons magnifying like a macOS dock as the cursor moves along them" width="720">
+</div>
+
+The tools I actually use every day: Claude, Cursor, Antigravity, Jules, Notion, Figma and more. They swell under the cursor like the macOS dock, and each one says what I use it for.
+
+</details>
+
+<details>
+<summary><b>🧾 Certifications: printed as a receipt</b></summary>
+
+<br>
+
+<div align="center">
+<img src="docs/readme/certifications.gif" alt="Certifications listed on a printed receipt with a barcode" width="720">
+</div>
+
+Every credential is a line on the receipt, and every line links to the issuer's proof.
+
+</details>
+
+<details>
+<summary><b>📚 Case studies: the story behind each build</b></summary>
+
+<br>
+
+<div align="center">
+<img src="docs/readme/case-study.gif" alt="Scrolling through the StudyHub case study" width="720">
+</div>
+
+Long-form write-ups for the main projects: the problem, the plan, the architecture, the decisions and the outcome.
+
+</details>
+
+<details>
+<summary><b>🧪 Labs: everything else I've built</b></summary>
+
+<br>
+
+<div align="center">
+<img src="docs/readme/labs.gif" alt="Labs page with search and category filters" width="720">
+</div>
+
+Experiments, prototypes and academic projects, with live search and category filters.
+
+</details>
+
+<details>
+<summary><b>📱 On a phone</b></summary>
+
+<br>
+
+<div align="center">
+<img src="docs/readme/mobile.gif" alt="The portfolio scrolling on a phone-sized screen" width="300">
+</div>
+
+Trimmed and re-spaced for small screens. The pixel cat runs to wherever you tap.
+
+</details>
+
+---
+
+## ✨ The little details
+
+| | Detail | What it does |
 |---|---|---|
-| 🎬 | **Boot loader** | "VAMSEE" rises letter by letter while a mini terminal types `boot vamsee.portfolio`. About 2 s, click to skip. |
-| ⌨️ | **Typing prompt bar** | Types real requests and names the project that answers them. |
-| 🃏 | **Project deck** | The hero's fanned stack of live project previews shuffles itself. Tap to shuffle. |
-| 🟧 | **GitHub heatmap** | A year of contributions in the site's orange palette, refreshed once a day. |
-| 🧰 | **Daily-drivers dock** | Tool icons that magnify like a macOS dock as your mouse moves along them. |
+| 🎬 | **Boot loader** | Plays on every fresh visit or refresh. About 2 s, click to skip. |
+| ⭕ | **Page loader** | A small sticker spinner while moving between Home, Labs and Resume. Section links scroll instead. |
 | 🖱️ | **Custom cursor** | An ink ring with an orange dot that grows over links and buttons. Mouse only. |
-| 🐈 | **Pixel cat** | [oneko.js](https://github.com/adryd325/oneko.js) chases your cursor on desktop and runs to your taps on phones. |
-| 📊 | **Page progress bar** | A thin orange bar that runs while the next page loads. |
-| 🧾 | **Credential receipt** | Certifications printed as a receipt. Every line links to the issuer's proof. |
-| 📚 | **Case studies** | Long-form write-ups: problem → plan → architecture → decisions → outcome. |
-| 🧪 | **Labs** | Every other build, with search and category filters. |
-
-> ♿ Every animation respects `prefers-reduced-motion`, and the cursor and dock effects stay out of the way on touch screens.
+| 🐈 | **Pixel cat** | [oneko.js](https://github.com/adryd325/oneko.js) chases your cursor on desktop and your taps on phones. |
+| ♿ | **Respects your settings** | Every animation honours `prefers-reduced-motion`; hover effects stay out of the way on touch. |
 
 ---
 
 ## 🎨 Design system
 
 <details>
-<summary><b>Click to see the palette, type and "sticker" rules</b></summary>
+<summary><b>Palette, type and the "sticker" rules</b></summary>
 
 <br>
 
@@ -59,88 +156,13 @@ A hand-crafted, paper-and-ink portfolio for an AI/ML & software engineering stud
 
 ## 🗺️ Pages
 
-```
-/                     → home: hero, work, about, experience, GitHub, certifications, stack, contact
-/playground           → Labs: every other build, searchable and filterable
-/projects/[slug]      → case studies (studyhub, multi-agent-ai)
-/resume               → in-browser PDF viewer, plus download
-```
-
----
-
-## 🚀 Run it locally
-
-```bash
-git clone https://github.com/Vamsee295/Portfolio.git
-cd Portfolio
-npm install
-npm run dev        # http://localhost:3000
-```
-
-| Script | Purpose |
+| Page | What's there |
 |---|---|
-| `npm run dev` | Development server |
-| `npm run build` | Production build |
-| `npm run start` | Serve the production build |
-| `npm run lint` | ESLint |
-
-No environment variables are needed. The GitHub heatmap reads public contribution data without a token.
-
----
-
-## 🧩 Project structure
-
-<details>
-<summary><b>Click to expand the folder tree</b></summary>
-
-```
-app/
-├── page.tsx                  # home page, assembled from sections
-├── layout.tsx                # fonts, cursor, progress bar, pixel cat
-├── globals.css               # design tokens, dot grid, sticker classes
-├── data/                     # ✏️ all content lives here
-│   ├── profile.ts            #   bio, experience, education, skills, socials
-│   ├── projects.ts           #   featured work + Labs builds
-│   ├── caseStudies.ts        #   long-form case study content
-│   └── certifications.ts     #   credentials and proof links
-├── Components/
-│   ├── intro/                # boot loader
-│   ├── hero/                 # headline, prompt bar, project deck
-│   ├── projects/             # project cards and live UI previews
-│   ├── github/               # heatmap (server fetch + client grid)
-│   ├── case-study/           # case study sections
-│   ├── skills/               # stack list + daily-drivers dock
-│   └── common/               # motion helpers, cursor, progress bar, cat
-├── playground/               # Labs page
-├── projects/[slug]/          # case study route
-└── resume/                   # resume viewer
-public/
-├── oneko/                    # pixel cat script, sprite and MIT license
-└── resume/                   # resume PDF
-```
-
-</details>
-
----
-
-## ✏️ Make it yours
-
-Almost everything you see comes from the files in `app/data/`. Edit them and the UI updates:
-
-- 👤 **Bio, experience, skills, socials** → `app/data/profile.ts`
-- 🛠️ **Projects** → `app/data/projects.ts` (`featured: true` puts a project on the home page)
-- 📖 **Case studies** → `app/data/caseStudies.ts` (a new key creates a new `/projects/<slug>` page)
-- 🏅 **Certifications** → `app/data/certifications.ts`
-- 🧰 **Daily-drivers tools** → the `TOOLS` list in `app/Components/skills/DailyDrivers.tsx`
-
-<details>
-<summary><b>How does the GitHub heatmap stay up to date?</b></summary>
-
-<br>
-
-`app/Components/github/GitHubActivity.tsx` fetches the last year of public contributions on the server with `fetch(..., { next: { revalidate: 86400 } })`, so the data is cached for a day and refreshes without a redeploy. The username comes from the GitHub link in `profile.ts`. If the data source is down, the section shows a "see it on GitHub" card instead.
-
-</details>
+| [`/`](https://portfolio-jet-eight-c0m22gd6oh.vercel.app) | Hero, work, about, experience, GitHub, certifications, stack, contact |
+| [`/playground`](https://portfolio-jet-eight-c0m22gd6oh.vercel.app/playground) | Labs: every other build, searchable and filterable |
+| [`/projects/studyhub`](https://portfolio-jet-eight-c0m22gd6oh.vercel.app/projects/studyhub) | StudyHub case study |
+| [`/projects/multi-agent-ai`](https://portfolio-jet-eight-c0m22gd6oh.vercel.app/projects/multi-agent-ai) | Multi-agent AI case study |
+| [`/resume`](https://portfolio-jet-eight-c0m22gd6oh.vercel.app/resume) | Resume viewer and download |
 
 ---
 
@@ -156,6 +178,7 @@ Almost everything you see comes from the files in `app/data/`. Edit them and the
 <div align="center">
 
 **Built with ☕, curiosity and a lot of `npm run dev`.**
-⭐ If you like it, star the repo!
+
+© Vamsee. All rights reserved: the design and content are mine, so please don't copy them as-is.
 
 </div>
