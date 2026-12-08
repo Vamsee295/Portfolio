@@ -9,12 +9,11 @@ import Certifications from "./Components/certifications/Certifications";
 import Skills from "./Components/skills/Skills";
 import FinalCTA from "./Components/footer/FinalCTA";
 import Footer from "./Components/footer/Footer";
-import HelloStartup from "./Components/intro/HelloStartup";
 import TalkSticker from "./Components/common/TalkSticker";
 
 export default function Home() {
   return (
-    <HelloStartup>
+    <>
       <Navbar />
       <main id="main-content">
         <Hero />
@@ -29,6 +28,6 @@ export default function Home() {
       </main>
       <Footer />
       <TalkSticker />
-    </HelloStartup>
+    </>
   );
 }

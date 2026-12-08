@@ -7,8 +7,8 @@ import { Marked, Reveal } from "../common/motion";
 
 export type Day = { date: string; count: number; level: 0 | 1 | 2 | 3 | 4 };
 
-// Paper → burnt orange, matching the site palette instead of GitHub green.
-const SHADES = ["var(--paper2)", "#F6D9CB", "#F08A5D", "#C8603A", "#A34A28"];
+// Burnt-orange ramp with wide lightness gaps so every level reads apart (and level 1 never blends into paper).
+const SHADES = ["var(--paper2)", "#FFBD8A", "#F7873F", "#D4602C", "#7E2E12"];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 const fmt = (iso: string) => {

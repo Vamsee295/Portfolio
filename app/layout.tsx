@@ -4,6 +4,7 @@ import "./globals.css";
 import { ViewModeProvider } from "./context/ViewModeContext";
 import CustomCursor from "./Components/common/CustomCursor";
 import NavigationProgress from "./Components/common/NavigationProgress";
+import HelloStartup from "./Components/intro/HelloStartup";
 import OnekoCat from "./Components/common/OnekoCat";
 
 const anton = Anton({ variable: "--font-anton", weight: "400", subsets: ["latin"], display: "swap" });
@@ -52,7 +53,9 @@ export default function RootLayout({
     >
       <body className="min-h-full bg-paper text-ink antialiased">
         <ViewModeProvider>
-          {children}
+          {/* The root layout mounts once per document load (fresh visit or refresh), never on client navigation,
+              so the intro plays exactly on full loads of any page. */}
+          <HelloStartup>{children}</HelloStartup>
           <NavigationProgress />
           <CustomCursor />
           <OnekoCat />
