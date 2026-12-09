@@ -3,7 +3,6 @@ import { Anton, Barlow_Condensed, Caveat, Inter, JetBrains_Mono } from "next/fon
 import "./globals.css";
 import { ViewModeProvider } from "./context/ViewModeContext";
 import CustomCursor from "./Components/common/CustomCursor";
-import NavigationProgress from "./Components/common/NavigationProgress";
 import HelloStartup from "./Components/intro/HelloStartup";
 import OnekoCat from "./Components/common/OnekoCat";
 
@@ -53,10 +52,8 @@ export default function RootLayout({
     >
       <body className="min-h-full bg-paper text-ink antialiased">
         <ViewModeProvider>
-          {/* The root layout mounts once per document load (fresh visit or refresh), never on client navigation,
-              so the intro plays exactly on full loads of any page. */}
+          {/* The root layout mounts once per document load (fresh visit or refresh), never on client navigation. */}
           <HelloStartup>{children}</HelloStartup>
-          <NavigationProgress />
           <CustomCursor />
           <OnekoCat />
         </ViewModeProvider>

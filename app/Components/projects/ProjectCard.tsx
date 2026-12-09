@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import type { Project } from "../../data/projects";
 import { MultiAgentPreview, StudyHubPreview } from "./ProjectPreviews";
 import { useViewMode } from "../../context/ViewModeContext";
@@ -17,8 +18,8 @@ const previewMap: Record<PreviewType, React.ReactNode> = {
 
 // One headline number per featured project, taken from what each preview shows.
 const statMap: Record<PreviewType, { value: number; suffix: string; label: string; color: string }> = {
-  studyhub: { value: 3, suffix: "", label: "career tracks", color: "var(--teal)" },
-  multiagent: { value: 3, suffix: "", label: "agents in parallel", color: "var(--gold)" },
+  studyhub: { value: 625, suffix: "", label: "coding problems", color: "var(--teal)" },
+  multiagent: { value: 5, suffix: "", label: "specialist agents", color: "var(--gold)" },
 };
 
 interface ProjectCardProps {
@@ -32,6 +33,14 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
   const caseStudySlug = project.id;
   const stat = project.previewType ? statMap[project.previewType] : null;
   const tilt = index % 2 ? -1.5 : 1.5;
+  const router = useRouter();
+
+  // Featured cards open their case study from anywhere on the card; real links inside keep their own behaviour.
+  const openCaseStudy = (e: React.MouseEvent) => {
+    if (!project.featured || (e.target as Element).closest("a, button")) return;
+    if (e.metaKey || e.ctrlKey) window.open(`/projects/${caseStudySlug}`, "_blank");
+    else router.push(`/projects/${caseStudySlug}`);
+  };
 
   return (
     <motion.article
@@ -39,7 +48,8 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.8, ease }}
-      className="stk group relative overflow-hidden transition-[transform,box-shadow] duration-200 hover:-translate-x-[3px] hover:-translate-y-[3px] hover:shadow-[8px_9px_0_var(--ink)]"
+      className={`stk group relative overflow-hidden ${project.featured ? "cursor-pointer " : ""}transition-[transform,box-shadow] duration-200 hover:-translate-x-[3px] hover:-translate-y-[3px] hover:shadow-[8px_9px_0_var(--ink)]`}
+      onClick={openCaseStudy}
     >
       <div className={`grid grid-cols-[minmax(0,1fr)] ${mobile ? "" : "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]"}`}>
         <div className="flex flex-col justify-between p-6 sm:p-10">

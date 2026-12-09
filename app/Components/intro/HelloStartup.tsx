@@ -143,9 +143,10 @@ function StartupScreen({ onEnter, onReady }: { onEnter: () => void; onReady: () 
   );
 }
 
-/** Brand intro: mounted in the root layout, so it plays on every full page load, never on client navigation. Skippable. */
+/** Brand intro: mounted in the root layout, so it plays on every full page load (visit or refresh), never on client navigation. Skippable. */
 export default function HelloStartup({ children }: HelloStartupProps) {
   const [isVisible, setIsVisible] = useState(true);
+
 
   const enter = useCallback(() => {
     setIsVisible(false);

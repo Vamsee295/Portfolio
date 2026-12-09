@@ -27,6 +27,18 @@ export default function ProjectSnapshot({ study }: { study: CaseStudy }) {
           ))}
         </dl>
       </Reveal>
+
+      <Reveal delay={0.1}>
+        <p className="mt-10 font-mono text-xs tracking-[0.2em] text-[var(--mute)]">BY THE NUMBERS · COUNTED FROM THE REPO</p>
+        <ul className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+          {study.metrics.map((m, i) => (
+            <li key={m.label} className={`stk p-4 sm:p-5 ${i % 2 ? "rotate-[0.6deg]" : "-rotate-[0.6deg]"}`}>
+              <span className="block font-display text-[clamp(2rem,4vw,2.8rem)] leading-none text-accent">{m.value}</span>
+              <span className="mt-2 block font-cond text-sm font-bold uppercase leading-tight tracking-[0.06em] text-ink">{m.label}</span>
+            </li>
+          ))}
+        </ul>
+      </Reveal>
     </section>
   );
 }

@@ -17,7 +17,7 @@ The hand-crafted, paper-and-ink portfolio of an AI/ML & software engineering stu
 
 <img src="docs/readme/intro.gif" alt="Boot loader: VAMSEE rises letter by letter while a mini terminal boots the portfolio" width="720">
 
-<sub>Every fresh visit boots like a terminal: <code>boot vamsee.portfolio</code> → load models → wire agents → ship software.</sub>
+<sub>Every visit boots like a terminal: <code>boot vamsee.portfolio</code> → load models → wire agents → ship software.</sub>
 
 </div>
 
@@ -25,18 +25,14 @@ The hand-crafted, paper-and-ink portfolio of an AI/ML & software engineering stu
 
 ## 🎬 Take the tour
 
-> Click any section to open it.
+> Click a section to open it, or [try it live](https://portfolio-jet-eight-c0m22gd6oh.vercel.app).
 
-<details open>
+<details>
 <summary><b>🃏 Hero: a headline, a typing prompt and a deck of live projects</b></summary>
 
 <br>
 
-<div align="center">
-<img src="docs/readme/hero.gif" alt="Hero section with typing prompt bar and the project deck shuffling" width="720">
-</div>
-
-The prompt bar types real requests and names the project that answers them. The fanned deck holds live previews of each project. Tap it to shuffle.
+The prompt bar types real requests and names the project that answers them. The fanned deck beside it holds live previews of each project; tap it to shuffle.
 
 </details>
 
@@ -45,11 +41,7 @@ The prompt bar types real requests and names the project that answers them. The 
 
 <br>
 
-<div align="center">
-<img src="docs/readme/heatmap.gif" alt="Orange GitHub contribution heatmap with hover tooltips" width="720">
-</div>
-
-A year of contributions in the site's own burnt-orange scale, from a bright peach for quiet days to deep rust for big ones. Hover any square for the exact count and date. The data refreshes once a day, with no redeploy.
+A year of contributions in the site's own burnt-orange scale, from bright peach for quiet days to deep rust for big ones. Hover any square for the exact count and date. It refreshes once a day, with no redeploy.
 
 </details>
 
@@ -58,11 +50,7 @@ A year of contributions in the site's own burnt-orange scale, from a bright peac
 
 <br>
 
-<div align="center">
-<img src="docs/readme/dock.gif" alt="Tool icons magnifying like a macOS dock as the cursor moves along them" width="720">
-</div>
-
-The tools I actually use every day: Claude, Cursor, Antigravity, Jules, Notion, Figma and more. They swell under the cursor like the macOS dock, and each one says what I use it for.
+The tools I use every day (Claude, Cursor, Antigravity, Jules, Notion, Figma and more) swell under the cursor like the macOS dock, and each says what I use it for.
 
 </details>
 
@@ -71,24 +59,21 @@ The tools I actually use every day: Claude, Cursor, Antigravity, Jules, Notion, 
 
 <br>
 
-<div align="center">
-<img src="docs/readme/certifications.gif" alt="Certifications listed on a printed receipt with a barcode" width="720">
-</div>
-
-Every credential is a line on the receipt, and every line links to the issuer's proof.
+Every credential is a line on a printed receipt, and every line links to the issuer's proof.
 
 </details>
 
 <details>
-<summary><b>📚 Case studies: the story behind each build</b></summary>
+<summary><b>📚 Case studies: the story and the numbers behind each build</b></summary>
 
 <br>
 
-<div align="center">
-<img src="docs/readme/case-study.gif" alt="Scrolling through the StudyHub case study" width="720">
-</div>
+| Project | By the numbers |
+|---|---|
+| [**StudyHub**](https://portfolio-jet-eight-c0m22gd6oh.vercel.app/projects/studyhub) · placement prep | 625 coding problems · 1,576 quiz questions · 402 lessons · 42 backend tests · Lighthouse a11y 100 |
+| [**Multi-Agent AI**](https://portfolio-jet-eight-c0m22gd6oh.vercel.app/projects/multi-agent-ai) · customer support | 5 specialist agents · FAISS RAG over 8 documents · 7 escalation rules · 62 backend tests |
 
-Long-form write-ups for the main projects: the problem, the plan, the architecture, the decisions and the outcome.
+Each one walks through the problem, the plan, the architecture, the decisions and the outcome. Every figure is counted from the project's own repository.
 
 </details>
 
@@ -96,10 +81,6 @@ Long-form write-ups for the main projects: the problem, the plan, the architectu
 <summary><b>🧪 Labs: everything else I've built</b></summary>
 
 <br>
-
-<div align="center">
-<img src="docs/readme/labs.gif" alt="Labs page with search and category filters" width="720">
-</div>
 
 Experiments, prototypes and academic projects, with live search and category filters.
 
@@ -109,10 +90,6 @@ Experiments, prototypes and academic projects, with live search and category fil
 <summary><b>📱 On a phone</b></summary>
 
 <br>
-
-<div align="center">
-<img src="docs/readme/mobile.gif" alt="The portfolio scrolling on a phone-sized screen" width="300">
-</div>
 
 Trimmed and re-spaced for small screens. The pixel cat runs to wherever you tap.
 
@@ -124,8 +101,7 @@ Trimmed and re-spaced for small screens. The pixel cat runs to wherever you tap.
 
 | | Detail | What it does |
 |---|---|---|
-| 🎬 | **Boot loader** | Plays on every fresh visit or refresh. About 2 s, click to skip. |
-| ⭕ | **Page loader** | A small sticker spinner while moving between Home, Labs and Resume. Section links scroll instead. |
+| 🎬 | **Boot loader** | Plays on every visit or refresh. About 2 s, click to skip. |
 | 🖱️ | **Custom cursor** | An ink ring with an orange dot that grows over links and buttons. Mouse only. |
 | 🐈 | **Pixel cat** | [oneko.js](https://github.com/adryd325/oneko.js) chases your cursor on desktop and your taps on phones. |
 | ♿ | **Respects your settings** | Every animation honours `prefers-reduced-motion`; hover effects stay out of the way on touch. |
